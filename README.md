@@ -1,12 +1,31 @@
-# OpenAI API Quickstart - Python example app
+# OpenAI API Quickstart - Python
 
-This is an example pet name generator app used in the OpenAI API [quickstart tutorial](https://beta.openai.com/docs/quickstart). It uses the [Flask](https://flask.palletsprojects.com/en/2.0.x/) web framework. Check out the tutorial or follow the instructions below to get set up.
+This repository hosts multiple quickstart apps for different OpenAI API endpoints (chat, assistants, etc). Check out the `examples` folder to try out different examples and get started using the OpenAI API.
+
+## Basic request
+
+To send your first API request with the [OpenAI Python SDK](https://github.com/openai/openai-python), make sure you have the right [dependencies installed](https://platform.openai.com/docs/quickstart?context=python) and then run the following code:
+
+```python
+from openai import OpenAI
+client = OpenAI()
+
+completion = client.chat.completions.create(
+  model="gpt-3.5-turbo",
+  messages=[
+    {"role": "system", "content": "You are a helpful assistant."},
+    {"role": "user", "content": "Hello!"}
+  ]
+)
+
+print(completion.choices[0].message)
+```
 
 ## Setup
 
-1. If you don’t have Python installed, [install it from here](https://www.python.org/downloads/).
+1. If you don’t have Python installed, install it [from Python.org](https://www.python.org/downloads/).
 
-2. Clone this repository.
+2. [Clone](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository) this repository.
 
 3. Navigate into the project directory:
 
@@ -16,10 +35,18 @@ This is an example pet name generator app used in the OpenAI API [quickstart tut
 
 4. Create a new virtual environment:
 
-   ```bash
-   $ python -m venv venv
-   $ . venv/bin/activate
-   ```
+   - macOS:
+
+     ```bash
+     $ python -m venv venv
+     $ . venv/bin/activate
+     ```
+
+   - Windows:
+     ```cmd
+     > python -m venv venv
+     > .\venv\Scripts\activate
+     ```
 
 5. Install the requirements:
 
@@ -33,12 +60,20 @@ This is an example pet name generator app used in the OpenAI API [quickstart tut
    $ cp .env.example .env
    ```
 
-7. Add your [API key](https://beta.openai.com/account/api-keys) to the newly created `.env` file.
+7. Add your [API key](https://platform.openai.com/api-keys) to the newly created `.env` file.
 
 8. Run the app:
 
-   ```bash
-   $ flask run
-   ```
+This step depends on the app itself. If the code uses flask (like the chat-basic example), you can run:
 
-You should now be able to access the app at [http://localhost:5000](http://localhost:5000)! For the full context behind this example app, check out the [tutorial](https://beta.openai.com/docs/quickstart).
+```bash
+$ flask run
+```
+
+You should now be able to access the app from your browser at the following URL: [http://localhost:5000](http://localhost:5000)!
+
+If the code is just a simple Python script, you can run it with:
+
+```bash
+$ python my_file.py
+```
